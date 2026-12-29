@@ -10,10 +10,18 @@
 /* CSS Variables */
 
 :root {
-    --primary-color: #5546e8;
-    --background-color: #f5f6fa;
-    --sidebar-color: #ffffff;
-    --text-color: #222222;
+  --primary-color: #6254e8;
+  --primary-light: #eeecff;
+
+  --background-color: #f7f8fc;
+  --sidebar-color: #ffffff;
+
+  --text-color: #24243a;
+  --secondary-text: #85859a;
+
+  --border-color: #eeeef3;
+
+  --card-shadow: 0 4px 20px rgba(0, 0, 0, 0.04);
 }
 
 
@@ -205,4 +213,44 @@ body {
     font-size: 13px;
     color: #999;
     margin-top: 8px;
+}
+.sidebar {
+  border-right: 1px solid var(--border-color);
+}
+
+.navigation a {
+  transition: all 0.3s ease;
+}
+
+.navigation a:hover {
+  background-color: var(--primary-light);
+  color: var(--primary-color);
+}
+
+.navigation a.active {
+  background-color: var(--primary-light);
+  color: var(--primary-color);
+  font-weight: 600;
+}
+.stat-card {
+  box-shadow: var(--card-shadow);
+  border: 1px solid transparent;
+  transition: transform 0.3s ease,
+              box-shadow 0.3s ease;
+}
+
+.stat-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+}
+.welcome-section {
+  background: linear-gradient(
+      120deg,
+      #ffffff,
+      #f0eeff
+  );
+
+  padding: 30px;
+  border-radius: 15px;
+  border: 1px solid #eceaff;
 }

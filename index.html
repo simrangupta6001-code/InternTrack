@@ -83,7 +83,9 @@
                             </p>
                         </div>
     
-                        <button>Add Application +</button>
+                        <button id="addApplicationBtn">
+                            Add Application +
+                        </button>
     
                     </div>
                     <!-- Statistics Cards -->
@@ -149,7 +151,7 @@
             </tr>
         </thead>
 
-        <tbody>
+        <tbody  id="applicationsTableBody">
 
             <tr>
                 <td>Google</td>
@@ -200,7 +202,42 @@
             </main>
     
         </div>
-    
+        <!-- Add Application Modal -->
+
+        <div class="modal" id="applicationModal">
+        
+            <div class="modal-content">
+        
+                <h2>Add New Application</h2>
+                <button type="button" id="closeModalBtn">✕</button>
+        
+                <form id="applicationForm">
+        
+                    <label>Company Name</label>
+                    <input type="text" id="companyName" placeholder="Enter company name" required>
+        
+                    <label>Position</label>
+                    <input type="text" id="position" placeholder="Enter job position" required>
+        
+                    <label>Applied Date</label>
+                    <input type="date" id="appliedDate" required>
+        
+                    <label>Application Status</label>
+        
+                    <select id="status">
+                        <option value="Applied">Applied</option>
+                        <option value="Interview">Interview</option>
+                        <option value="Selected">Selected</option>
+                        <option value="Rejected">Rejected</option>
+                    </select>
+        
+                    <button type="submit">Save Application</button>
+        
+                </form>
+        
+            </div>
+        
+        </div>
         <script src="js/script.js"></script>
         <script src="https://unpkg.com/lucide@latest"></script>
         <script>

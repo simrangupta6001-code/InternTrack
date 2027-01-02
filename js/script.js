@@ -15,40 +15,74 @@ closeButton.addEventListener("click", function() {
 const applicationForm = document.getElementById("applicationForm");
 const tableBody = document.getElementById("applicationsTableBody");
 
-applicationForm.addEventListener("submit", function(event) {
+// Get previously saved applications
+let applications = JSON.parse(
+    localStorage.getItem("internTrackApplications")
+) || [];
 
-    event.preventDefault();
 
-    // Get values from the form
-    const company = document.getElementById("companyName").value;
-    const position = document.getElementById("position").value;
-    const date = document.getElementById("appliedDate").value;
-    const status = document.getElementById("status").value;
+// Function to display an application
+function displayApplication(application) {
 
-    // Format the date
-    const formattedDate = new Date(date + "T00:00:00")
+    const newRow = document.createElement("tr");
+
+    const formattedDate = new Date(application.date + "T00:00:00")
         .toLocaleDateString("en-GB", {
             day: "2-digit",
             month: "short",
             year: "numeric"
         });
 
-    // Create a new table row
-    const newRow = document.createElement("tr");
-
     newRow.innerHTML = `
-        <td>${company}</td>
-        <td>${position}</td>
-        <td>${formattedDate}</td>
-        <td>
-            <span class="status ${status.toLowerCase()}">
-                ${status}
-            </span>
-        </td>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td><span class="status ${application.status.toLowerCase()}"></span></td>
     `;
 
-    // Add row to the table
+    newRow.children[0].textContent = application.company;
+    newRow.children[1].textContent = application.position;
+    newRow.children[2].textContent = formattedDate;
+    newRow.querySelector(".status").textContent = application.status;
+
     tableBody.appendChild(newRow);
+}
+
+
+// Display previously saved applications
+applications.forEach(displayApplication);
+updateStatistics();
+
+
+// Save a new application
+applicationForm.addEventListener("submit", function(event) {
+
+    event.preventDefault();
+
+    const company = document.getElementById("companyName").value;
+    const position = document.getElementById("position").value;
+    const date = document.getElementById("appliedDate").value;
+    const status = document.getElementById("status").value;
+
+    const newApplication = {
+        company: company,
+        position: position,
+        date: date,
+        status: status
+    };
+
+    // Add application to array
+    applications.push(newApplication);
+
+    // Save array in Local Storage
+    localStorage.setItem(
+        "internTrackApplications",
+        JSON.stringify(applications)
+    );
+
+    // Display new application
+    displayApplication(newApplication);
+    updateStatistics();
 
     // Reset form and close modal
     applicationForm.reset();
@@ -57,3 +91,40 @@ applicationForm.addEventListener("submit", function(event) {
     alert("Application added successfully!");
 
 });
+function updateStatistics() {
+
+  const rows = tableBody.querySelectorAll("tr");
+
+  let total = 0;
+  let interviews = 0;
+  let offers = 0;
+  let rejected = 0;
+
+  rows.forEach(function(row) {
+
+      total++;
+
+      const status = row.querySelector(".status").textContent.trim();
+
+      if (status === "Interview") {
+          interviews++;
+      }
+
+      else if (status === "Selected") {
+          offers++;
+      }
+
+      else if (status === "Rejected") {
+          rejected++;
+      }
+
+  });
+
+  document.getElementById("totalApplications").textContent = total;
+
+  document.getElementById("totalInterviews").textContent = interviews;
+
+  document.getElementById("totalOffers").textContent = offers;
+
+  document.getElementById("totalRejected").textContent = rejected;
+}
